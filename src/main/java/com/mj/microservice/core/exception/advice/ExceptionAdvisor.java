@@ -67,7 +67,7 @@ public abstract class ExceptionAdvisor {
 
         ResponseEntity<ErrorResponse> errorResponse = handleException(request, exception);
         // log full exception
-        logStackTrace(ex, errorResponse.getBody().getRequestId());
+        logStackTrace(ex, errorResponse.getBody().getId());
         return handleException(request, exception);
     }
 

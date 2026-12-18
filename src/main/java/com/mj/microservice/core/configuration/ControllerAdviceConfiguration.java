@@ -8,7 +8,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 
 @Configuration
-@SuppressWarnings("SpellCheckingInspection")
 @ConditionalOnProperty(prefix = "util.exception-advice", name = "enabled", matchIfMissing = true)
 @ConditionalOnMissingBean(annotation = ControllerAdvice.class)
 public class ControllerAdviceConfiguration {

@@ -1,9 +1,13 @@
 package com.mj.microservice.core.command;
 
 import org.springframework.beans.BeansException;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
+import org.springframework.stereotype.Component;
 
+@Component
+@ConditionalOnMissingBean(CommandExecutor.class)
 public class DefaultCommandExecutor implements CommandExecutor, ApplicationContextAware {
 
     private ApplicationContext applicationContext;

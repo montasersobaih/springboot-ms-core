@@ -15,68 +15,62 @@ import java.util.Set;
 
 public final class ObjectUtil {
 
-    private ObjectUtil() {
-        //Empty Constructor
-    }
+    private ObjectUtil() {}
 
-    public static <F, T> void copy(final F from, final T to, final boolean ignoreNulls) {
-        final Map<String, Object> FROM_PROP = FieldExtractor.getFields(from, ignoreNulls);
-        final Map<String, Field> TO_PROP = getReflectedFields(to);
+    public static <F, T> void copy(F from, T to, boolean ignoreNulls) {
+        Map<String, Object> fromProp = FieldExtractor.getFields(from, ignoreNulls);
+        Map<String, Field> toProp = getReflectedFields(to);
 
-        final Set<String> ASSIGNED_FIELDS = new HashSet<>();
-        for (final Map.Entry<String, Object> ENTRY : FROM_PROP.entrySet()) {
-            final String FIELD_NAME = ENTRY.getKey();
-            if (ASSIGNED_FIELDS.add(FIELD_NAME)) {
-                final Field FIELD = TO_PROP.get(FIELD_NAME);
+        Set<String> assignedFields = new HashSet<>();
+        for (Map.Entry<String, Object> entry : fromProp.entrySet()) {
+            String fieldName = entry.getKey();
+            if (assignedFields.add(fieldName)) {
+                Field FIELD = toProp.get(fieldName);
                 if (Objects.nonNull(FIELD)) {
                     try {
-                        final boolean IS_ACCESSIBLE = FIELD.isAccessible();
+                        boolean accessible = FIELD.isAccessible();
                         FIELD.setAccessible(true);
-                        FIELD.set(to, ENTRY.getValue());
-                        FIELD.setAccessible(IS_ACCESSIBLE);
-                    } catch (IllegalAccessException e) {
-                        //Ignored catch
-                    }
+                        FIELD.set(to, entry.getValue());
+                        FIELD.setAccessible(accessible);
+                    } catch (IllegalAccessException ignored) {}
                 }
             }
         }
     }
 
-    public static <T> Map<String, Field> getReflectedFields(final T object) {
-        final Map<String, Field> FIELDS = new LinkedHashMap<>();
+    public static <T> Map<String, Field> getReflectedFields(T object) {
+        Map<String, Field> fields = new LinkedHashMap<>();
 
-        final Set<String> ASSIGNED_FIELDS = new HashSet<>();
+        Set<String> assignedFields = new HashSet<>();
         for (Class<?> cls = object.getClass(); Objects.nonNull(cls); cls = cls.getSuperclass()) {
-            for (final Field FIELD : cls.getDeclaredFields()) {
-                final String FIELD_NAME = FIELD.getName();
-                if (ASSIGNED_FIELDS.add(FIELD_NAME)) {
-                    FIELDS.put(FIELD_NAME, FIELD);
+            for (Field field : cls.getDeclaredFields()) {
+                String fieldName = field.getName();
+                if (assignedFields.add(fieldName)) {
+                    fields.put(fieldName, field);
                 }
             }
         }
 
-        return FIELDS;
+        return fields;
     }
 
-    public static <T> Map<String, Object> getValuesOfFields(final T object) {
-        final Map<String, Object> FROM_FIELDS = new LinkedHashMap<>();
+    public static <T> Map<String, Object> getValuesOfFields(T object) {
+        Map<String, Object> fromFields = new LinkedHashMap<>();
 
-        final Set<String> SET = new HashSet<>();
+        Set<String> set = new HashSet<>();
         for (Class<?> clz = object.getClass(); clz != null; clz = clz.getSuperclass()) {
             for (Field field : clz.getDeclaredFields()) {
-                if (SET.add(field.getName())) {
+                if (set.add(field.getName())) {
                     try {
                         boolean access = field.isAccessible();
                         field.setAccessible(true);
-                        FROM_FIELDS.put(field.getName(), field.get(object));
+                        fromFields.put(field.getName(), field.get(object));
                         field.setAccessible(access);
-                    } catch (IllegalAccessException e) {
-                        //Ignored catch
-                    }
+                    } catch (IllegalAccessException ignored) {}
                 }
             }
         }
 
-        return FROM_FIELDS;
+        return fromFields;
     }
 }

@@ -4,10 +4,9 @@ import com.mj.microservice.core.channel.GeneralChannel;
 import com.mj.microservice.core.model.event.Event;
 import com.mj.microservice.core.utils.MessageBuilderFactory;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.ApplicationContextAware;
 import org.springframework.messaging.Message;
+import org.springframework.stereotype.Component;
 
 /**
  * @Project springboot-ms-core
@@ -16,16 +15,15 @@ import org.springframework.messaging.Message;
  */
 
 @Slf4j
-public class DefaultEventSender implements EventSender, ApplicationContextAware {
+@Component
+public final class DefaultEventSender {
 
-    private ApplicationContext context;
+    private final ApplicationContext context;
 
-    @Override
-    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        this.context = applicationContext;
+    public DefaultEventSender(ApplicationContext context) {
+        this.context = context;
     }
 
-    @Override
     public <T> boolean send(Event<T> event) {
         Message<Event<T>> message = MessageBuilderFactory.getMessageBuilder(event).build();
 

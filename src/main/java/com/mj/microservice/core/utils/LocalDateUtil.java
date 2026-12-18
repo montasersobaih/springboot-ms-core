@@ -12,9 +12,7 @@ import java.util.Objects;
 
 public final class LocalDateUtil {
 
-    private LocalDateUtil() {
-        //Empty Constructor
-    }
+    private LocalDateUtil() {}
 
     public static String toString(LocalDate date) {
         return Objects.isNull(date) ? null : date.toString();

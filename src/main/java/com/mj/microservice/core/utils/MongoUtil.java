@@ -17,11 +17,9 @@ import org.springframework.data.mongodb.core.query.Query;
 
 public final class MongoUtil {
 
-    private MongoUtil() {
-        //Empty Constructor
-    }
+    private MongoUtil() {}
 
-    public static Query createQuery(final QueryParam param, final boolean ignoreNulls) {
+    public static Query createQuery(QueryParam param, boolean ignoreNulls) {
         Query query = new Query();
 
         Map<String, Object> queryParams = param.getFields(ignoreNulls);
@@ -32,7 +30,7 @@ public final class MongoUtil {
         return query;
     }
 
-    public static Criteria createCriteria(final QueryParam param, final boolean ignoreNulls) {
+    public static Criteria createCriteria(QueryParam param, boolean ignoreNulls) {
         Criteria criteria = new Criteria();
 
         Map<String, Object> queryParams = param.getFields(ignoreNulls);

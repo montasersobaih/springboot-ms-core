@@ -1,6 +1,7 @@
 package com.mj.microservice.core.model;
 
 import com.mj.microservice.core.exception.ServiceException;
+import com.mj.microservice.core.utils.CommonContext;
 import java.util.List;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,18 +14,26 @@ public final class ErrorResponse {
 
     private String message;
 
-    private String requestId;
+    private String id;
 
     private String url;
 
     private List<Error> errors;
 
-    private ErrorResponse(String code, String message, String requestId, String url, List<Error> errors) {
+    private ErrorResponse(String code, String message, String id, String url, List<Error> errors) {
         this.code = code;
         this.message = message;
-        this.requestId = requestId;
+        this.id = id;
         this.url = url;
         this.errors = errors;
+    }
+
+    public ErrorResponse(ServiceException exception) {
+        this.code = exception.getCategory().getCode();
+        this.message = exception.getMessage();
+        this.url = exception.getUrl();
+        this.id = CommonContext.getRequestInfo().getRequestId();
+        this.errors = exception.getErrors();
     }
 
     public static ErrorResponse from(ServiceException exception) {

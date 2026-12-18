@@ -15,8 +15,7 @@ import javax.servlet.http.HttpServletRequest;
 
 public abstract class MetadataUtils {
 
-    private MetadataUtils() {
-    }
+    private MetadataUtils() {}
 
     public static MetadataDTO getParameters(HttpServletRequest request) {
         Map<String, Object> parameters = new HashMap<>();
@@ -30,9 +29,7 @@ public abstract class MetadataUtils {
                     parameters.put(NAME, VALUE);
                 }
             }
-        } catch (Exception ex) {
-            //Ignored catch
-        }
+        } catch (Exception ignored) {}
 
         return new MetadataDTO(parameters);
     }

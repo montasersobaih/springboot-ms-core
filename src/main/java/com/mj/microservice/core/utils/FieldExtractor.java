@@ -1,7 +1,6 @@
 package com.mj.microservice.core.utils;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.HashSet;
@@ -9,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import org.springframework.util.StringUtils;
 
 /**
  * @Project ms-core-framework
@@ -31,29 +31,25 @@ public interface FieldExtractor {
         for (Class from = object.getClass(); Objects.nonNull(from); from = from.getSuperclass()) {
             for (Field field : from.getDeclaredFields()) {
                 try {
-                    final String FIELD_NAME = field.getName();
-                    final String ENLARGE_NAME = StringUtils.capitalize(field.getName());
+                    String fieldName = field.getName();
+                    String capitalizedName = StringUtils.capitalize(field.getName());
 
                     Method method;
                     try {
-
-                        method = from.getDeclaredMethod("get".concat(ENLARGE_NAME));
+                        method = from.getDeclaredMethod("get".concat(capitalizedName));
                     } catch (Exception ex) {
-                        method = from.getDeclaredMethod("is".concat(ENLARGE_NAME));
+                        method = from.getDeclaredMethod("is".concat(capitalizedName));
                     }
 
                     if (Modifier.isPublic(method.getModifiers())) {
-                        if (set.add(FIELD_NAME)) {
-                            final boolean IS_ACCESSIBLE = field.isAccessible();
+                        if (set.add(fieldName)) {
+                            boolean accessible = field.isAccessible();
                             field.setAccessible(true);
-                            fields.put(FIELD_NAME, method.invoke(object));
-                            field.setAccessible(IS_ACCESSIBLE);
+                            fields.put(fieldName, method.invoke(object));
+                            field.setAccessible(accessible);
                         }
                     }
-                } catch (NoSuchMethodException |
-                         IllegalAccessException |
-                         ClassCastException |
-                         InvocationTargetException e) {}
+                } catch (Exception ignored) {}
             }
         }
 

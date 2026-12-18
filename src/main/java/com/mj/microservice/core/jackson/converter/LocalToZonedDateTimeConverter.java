@@ -1,4 +1,4 @@
-package com.mj.microservice.core.utils.converter;
+package com.mj.microservice.core.jackson.converter;
 
 import com.fasterxml.jackson.databind.util.StdConverter;
 import java.time.LocalDateTime;

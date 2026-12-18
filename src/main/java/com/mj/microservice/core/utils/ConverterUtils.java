@@ -4,11 +4,8 @@ import java.lang.reflect.Field;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
-import org.slf4j.Logger;
-
-import static java.util.Objects.nonNull;
-import static org.slf4j.LoggerFactory.getLogger;
 
 /**
  * @Project ms-core-framework
@@ -18,14 +15,11 @@ import static org.slf4j.LoggerFactory.getLogger;
 
 public final class ConverterUtils {
 
-    private static Logger log = getLogger(ConverterUtils.class);
-
-    private ConverterUtils() {
-        //Empty Constructor
-    }
+    private ConverterUtils() {}
 
     public static <T> T convert(Object object, Class<T> data) {
         T result = null;
+
         try {
             Map<String, Object> fromFields = prepareFields(object);
 
@@ -34,7 +28,7 @@ public final class ConverterUtils {
             Set<String> assignedFields = new HashSet<>();
 
             Class<?> to = data;
-            while (nonNull(to)) {
+            while (Objects.nonNull(to)) {
                 for (Field field : to.getDeclaredFields()) {
                     boolean access = field.isAccessible();
                     field.setAccessible(true);
@@ -42,7 +36,7 @@ public final class ConverterUtils {
                     String fieldName = field.getName();
                     if (assignedFields.add(fieldName)) {
                         Object value = fromFields.get(field.getName());
-                        if (nonNull(value)) {
+                        if (Objects.nonNull(value)) {
                             try {
                                 field.set(result, value);
                             } catch (Exception ex) {
@@ -59,38 +53,33 @@ public final class ConverterUtils {
 
                 to = to.getSuperclass();
             }
-        } catch (Exception ignored) {
-            //Ignored Exception
-        }
+        } catch (Exception ignored) {}
 
         return result;
     }
 
     private static Map<String, Object> prepareFields(Object object) {
         Map<String, Object> fromFields = new LinkedHashMap<>();
+
         try {
             Set<String> set = new HashSet<>();
 
             Class<?> from = object.getClass();
-            while (nonNull(from)) {
+            while (Objects.nonNull(from)) {
                 for (Field field : from.getDeclaredFields()) {
                     if (set.add(field.getName())) {
                         boolean access = field.isAccessible();
                         field.setAccessible(true);
                         try {
                             fromFields.put(field.getName(), field.get(object));
-                        } catch (Exception ex) {
-                            //Ignored Exception
-                        }
+                        } catch (Exception ignored) {}
                         field.setAccessible(access);
                     }
                 }
 
                 from = from.getSuperclass();
             }
-        } catch (Exception e) {
-            //Ignored Exception
-        }
+        } catch (Exception ignored) {}
 
         return fromFields;
     }

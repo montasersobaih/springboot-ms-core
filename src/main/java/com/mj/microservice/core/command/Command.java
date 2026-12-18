@@ -1,6 +1,6 @@
 package com.mj.microservice.core.command;
 
-import com.mj.microservice.core.utils.StringUtils;
+import org.springframework.util.StringUtils;
 
 public interface Command {
 

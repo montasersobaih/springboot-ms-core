@@ -12,12 +12,11 @@ import java.util.Objects;
 
 public final class MapUtil {
 
-    private MapUtil() {
-        //Empty Constructor
-    }
+    private MapUtil() {}
 
-    public static <K, V> Map<K, V> ignoreNullValues(final Map<K, V> map) {
+    public static <K, V> Map<K, V> ignoreNullValues(Map<K, V> map) {
         Map<K, V> newMap = null;
+
         if (Objects.nonNull(map)) {
             newMap = new LinkedHashMap<>(map);
             for (K key : map.keySet()) {

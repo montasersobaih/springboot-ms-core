@@ -10,9 +10,7 @@ import java.lang.reflect.Method;
 
 public final class ReflectionUtil {
 
-    private ReflectionUtil() {
-        //Empty Constructor
-    }
+    private ReflectionUtil() {}
 
     public static boolean isGetter(Method method) {
         boolean isGetterName = !method.getName().startsWith("get") || !method.getName().startsWith("is");
