@@ -1,53 +1,36 @@
 package com.mj.microservice.core.model;
 
-import java.util.Objects;
-import org.springframework.data.domain.PageRequest;
+import lombok.Getter;
+import org.springframework.data.domain.Page;
 
+@Getter
 public final class Pagination {
 
-    private int totalPages;
+    private final int pageNumber;
 
-    private long totalRecords;
+    private final int pageSize;
 
-    private boolean hasNext;
+    private final int totalPages;
 
-    public Pagination() {}
+    private final long totalRecords;
 
-    public Pagination(int totalPages, long totalRecords, boolean hasNext) {
+    public Pagination() {
+        this(0, 0, 0, 0);
+    }
+
+    public Pagination(int pageNumber, int pageSize, int totalPages, long totalRecords) {
+        this.pageNumber = pageNumber;
+        this.pageSize = pageSize;
         this.totalPages = totalPages;
         this.totalRecords = totalRecords;
-        this.hasNext = hasNext;
     }
 
-    public static boolean hasNextPage(int offset, int totalPages) {
-        return offset + 1 < totalPages;
-    }
-
-    public static PageRequest createPageRequest(Integer offset, Integer limit) {
-        return Objects.nonNull(offset) && Objects.nonNull(limit) ? PageRequest.of(offset, limit) : null;
-    }
-
-    public boolean getHasNext() {
-        return hasNext;
-    }
-
-    public void setHasNext(boolean hasNext) {
-        this.hasNext = hasNext;
-    }
-
-    public int getTotalPages() {
-        return totalPages;
-    }
-
-    public void setTotalPages(int totalPages) {
-        this.totalPages = totalPages;
-    }
-
-    public long getTotalRecords() {
-        return totalRecords;
-    }
-
-    public void setTotalRecords(long totalRecords) {
-        this.totalRecords = totalRecords;
+    public static Pagination from(Page<?> page) {
+        return new Pagination(
+                page.getNumber() + 1,
+                page.getSize(),
+                page.getTotalPages(),
+                page.getTotalElements()
+        );
     }
 }

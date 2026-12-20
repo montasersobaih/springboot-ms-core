@@ -8,7 +8,9 @@ import java.util.Collection;
  * @Date 1/23/19
  */
 
-public abstract class GeneralDTO {
+public class GeneralDTO<T> {
+
+    private T data;
 
     private MetadataDTO metadata;
 
@@ -16,17 +18,41 @@ public abstract class GeneralDTO {
 
     protected GeneralDTO() {}
 
-    protected GeneralDTO(MetadataDTO metadata) {
+    public GeneralDTO(T data) {
+        this.data = data;
+    }
+
+    public GeneralDTO(MetadataDTO metadata) {
         this.metadata = metadata;
     }
 
-    protected GeneralDTO(Collection<HateoasDTO> links) {
+    public GeneralDTO(Collection<HateoasDTO> links) {
         this.links = links;
     }
 
-    protected GeneralDTO(MetadataDTO metadata, Collection<HateoasDTO> links) {
+    public GeneralDTO(T data, MetadataDTO metadata) {
+        this.data = data;
+        this.metadata = metadata;
+    }
+
+    public GeneralDTO(T data, Collection<HateoasDTO> links) {
+        this.data = data;
+        this.links = links;
+    }
+
+    public GeneralDTO(MetadataDTO metadata, Collection<HateoasDTO> links) {
         this.metadata = metadata;
         this.links = links;
+    }
+
+    public GeneralDTO(T data, MetadataDTO metadata, Collection<HateoasDTO> links) {
+        this.data = data;
+        this.metadata = metadata;
+        this.links = links;
+    }
+
+    public T getData() {
+        return data;
     }
 
     public MetadataDTO getMetadata() {

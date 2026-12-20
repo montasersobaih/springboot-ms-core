@@ -31,26 +31,11 @@ public final class HateoasDTO {
         return href;
     }
 
-    public HateoasDTO setHref(String href) {
-        this.href = href;
-        return this;
-    }
-
     public String getMethod() {
         return method;
     }
 
-    public HateoasDTO setMethod(String method) {
-        this.method = method;
-        return this;
-    }
-
     public String getRel() {
         return rel;
-    }
-
-    public HateoasDTO setRel(String rel) {
-        this.rel = rel;
-        return this;
     }
 }

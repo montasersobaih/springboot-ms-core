@@ -15,8 +15,6 @@ public final class MetadataDTO {
 
     private Pagination pagination;
 
-    public MetadataDTO() {}
-
     public MetadataDTO(Map<String, Object> queryParameters) {
         this.queryParameters = queryParameters;
     }
@@ -34,17 +32,7 @@ public final class MetadataDTO {
         return queryParameters;
     }
 
-    public MetadataDTO setQueryParameters(Map<String, Object> queryParameters) {
-        this.queryParameters = queryParameters;
-        return this;
-    }
-
     public Pagination getPagination() {
         return pagination;
-    }
-
-    public MetadataDTO setPagination(Pagination pagination) {
-        this.pagination = pagination;
-        return this;
     }
 }
