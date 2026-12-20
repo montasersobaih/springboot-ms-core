@@ -1,10 +1,8 @@
 package com.mj.microservice.core.command;
 
-import org.springframework.util.StringUtils;
+public interface Command<R> {
 
-public interface Command {
-
-    default String getHandlerName() {
-        return String.format("%sHandler", StringUtils.capitalize(getClass().getSimpleName()));
+    default String handlerName() {
+        return getClass().getSimpleName().concat("Handler");
     }
 }

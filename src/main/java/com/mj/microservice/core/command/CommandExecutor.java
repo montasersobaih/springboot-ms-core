@@ -4,9 +4,10 @@ import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 @Component
-public final class DefaultCommandExecutor implements ApplicationContextAware {
+public final class CommandExecutor implements ApplicationContextAware {
 
     private ApplicationContext applicationContext;
 
@@ -16,7 +17,8 @@ public final class DefaultCommandExecutor implements ApplicationContextAware {
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Command, R> R execute(T command) {
-        return ((CommandHandler<T, R>) applicationContext.getBean(command.getHandlerName())).handle(command);
+    public <T extends Command<R>, R> R execute(T command) {
+        String beanName = StringUtils.uncapitalize(command.handlerName());
+        return ((CommandHandler<T, R>) applicationContext.getBean(beanName)).handle(command);
     }
 }
