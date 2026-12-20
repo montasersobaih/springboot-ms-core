@@ -4,6 +4,7 @@ import com.mj.microservice.core.channel.GeneralChannel;
 import com.mj.microservice.core.model.event.Event;
 import com.mj.microservice.core.utils.MessageBuilderFactory;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.messaging.Message;
 import org.springframework.stereotype.Component;
@@ -16,7 +17,8 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
-public final class DefaultEventSender {
+@ConditionalOnMissingBean(EventSender.class)
+final class DefaultEventSender {
 
     private final ApplicationContext context;
 
